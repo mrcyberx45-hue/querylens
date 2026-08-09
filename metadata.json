@@ -1,0 +1,6 @@
+{
+  "name": "QueryLens",
+  "description": "AI-powered SOC Security Operations Center investigation assistant converting natural language questions into validated SIEM queries (SPL/KQL/EQL), executing against simulated security log datasets, enforcing safety controls, and providing role-aware reasoning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

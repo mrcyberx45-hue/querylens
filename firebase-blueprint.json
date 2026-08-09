@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "SOC Analyst User Profile",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Analyst work email address"
+        },
+        "name": {
+          "type": "string",
+          "description": "Analyst display name"
+        },
+        "role": {
+          "type": "string",
+          "description": "Analyst role (junior, senior, lead)"
+        },
+        "defaultDialect": {
+          "type": "string",
+          "description": "Default SIEM dialect (spl, kql, eql)"
+        },
+        "siemOrg": {
+          "type": "string",
+          "description": "SOC organization unit"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of profile creation"
+        }
+      },
+      "required": ["email", "role", "defaultDialect"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "SOC Analyst profiles indexed by Firebase Auth UID"
+    }
+  }
+}
