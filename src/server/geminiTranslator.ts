@@ -293,12 +293,12 @@ Strict Guidelines:
       parsed.sources = {
         log_sources: parsed.extracted_filters?.log_types?.map(t => `${t.toUpperCase()} Event Channel`) || ['Windows Security Event Log', 'Sysmon Audit'],
         derived_rule: `Sigma Rule: ${parsed.mitre_technique.id.toLowerCase().replace('.', '_')}_detection`,
-        token_usage: {
-          prompt_tokens: 310,
-          completion_tokens: 185,
-          total_tokens: 495,
-          api_calls: 1
-        },
+ token_usage: {
+  prompt_tokens: response.usageMetadata?.promptTokenCount ?? 0,
+  completion_tokens: response.usageMetadata?.candidatesTokenCount ?? 0,
+  total_tokens: response.usageMetadata?.totalTokenCount ?? 0,
+  api_calls: 1
+},
         latency_ms: latencyMs
       };
 
